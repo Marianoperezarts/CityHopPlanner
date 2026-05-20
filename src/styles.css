@@ -1,0 +1,137 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap");
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-line: var(--line);
+
+  --shadow-glow: 0 0 40px -8px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-soft: 0 8px 30px -12px oklch(0 0 0 / 0.5);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Neon Mint — dark first */
+  --background: oklch(0.18 0.03 220);          /* #0d1b2a deep navy */
+  --foreground: oklch(0.96 0.01 180);
+  --surface: oklch(0.22 0.035 215);
+  --surface-elevated: oklch(0.26 0.04 210);
+  --line: oklch(1 0 0 / 0.08);
+
+  --card: oklch(0.22 0.035 215);
+  --card-foreground: oklch(0.96 0.01 180);
+  --popover: oklch(0.22 0.035 215);
+  --popover-foreground: oklch(0.96 0.01 180);
+
+  --primary: oklch(0.82 0.18 168);              /* #2dd4a8 mint */
+  --primary-foreground: oklch(0.16 0.04 220);
+  --primary-glow: oklch(0.92 0.16 162);         /* #73ffb8 */
+
+  --secondary: oklch(0.32 0.06 170);            /* deep forest */
+  --secondary-foreground: oklch(0.96 0.01 180);
+
+  --muted: oklch(0.26 0.03 215);
+  --muted-foreground: oklch(0.72 0.02 200);
+
+  --accent: oklch(0.92 0.16 162);
+  --accent-foreground: oklch(0.16 0.04 220);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.82 0.18 168);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(60% 50% at 80% 0%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
+      radial-gradient(40% 40% at 0% 100%, color-mix(in oklab, var(--primary-glow) 10%, transparent), transparent 70%);
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, var(--primary-glow), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--primary) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--primary) 6%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Leaflet dark theme adjustments */
+.leaflet-container {
+  background: oklch(0.18 0.03 220);
+  font-family: var(--font-sans);
+}
+.leaflet-tile {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7);
+}
+.leaflet-control-attribution,
+.leaflet-control-zoom a {
+  background: color-mix(in oklab, var(--surface-elevated) 90%, transparent) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+.leaflet-control-zoom a {
+  font-family: var(--font-display);
+}
